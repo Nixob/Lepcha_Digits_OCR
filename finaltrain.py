@@ -21,7 +21,7 @@ NUM_CLASSES     = 10
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-#data
+#data 
 train_datagen = ImageDataGenerator(
     rescale=1.0 / 255,
     validation_split=0.2,
@@ -50,7 +50,7 @@ print(f"Classes : {train_gen.class_indices}")
 print(f"Train   : {train_gen.samples}  |  Val: {val_gen.samples}")
 
 
-#CNN
+#model
 model = models.Sequential([
     layers.Input(shape=(28, 28, 1)),
 
@@ -77,7 +77,7 @@ model.compile(optimizer="adam", loss="categorical_crossentropy", metrics=["accur
 model.summary()
 
 
-#training part
+
 callbacks = [
     EarlyStopping(monitor="val_accuracy", patience=8, restore_best_weights=True, verbose=1),
     ModelCheckpoint(MODEL_SAVE_PATH, monitor="val_accuracy", save_best_only=True, verbose=1),
@@ -87,7 +87,7 @@ callbacks = [
 history = model.fit(train_gen, validation_data=val_gen, epochs=EPOCHS, callbacks=callbacks)
 
 
-#result
+
 val_gen.reset()
 y_pred  = np.argmax(model.predict(val_gen, verbose=1), axis=1)
 y_true  = val_gen.classes
